@@ -1,6 +1,7 @@
 # Pokedex Simulator
 
 A React + Vite Pokédex project that renders a custom Pokédex UI, supports search/sort/browse across the full PokéAPI master list, and shows a rich detail page with type matchup analysis.
+Link to site: https://pokedex-simulator.vercel.app/
 
 ## Tech Stack
 
