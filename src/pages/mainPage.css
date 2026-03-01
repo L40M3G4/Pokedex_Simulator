@@ -1,0 +1,210 @@
+.main-page {
+  position: relative;
+  z-index: 2;
+  color: #111;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  padding: 0.1rem 0.25rem 0.25rem; /* less top padding */
+  border-radius: 0;
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.search-shell {
+  width: 170px;
+  height: 40px;
+  background: url('../assets/search_field.svg') center / 100% 100% no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 0 5px;
+  box-sizing: border-box;
+  justify-self: start;
+}
+
+.search-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #111;
+  font-size: 0.85rem;
+  margin: 0;
+  padding: 0;
+}
+
+.search-input::placeholder {
+  color: rgba(17, 17, 17, 0.65);
+}
+
+.controls-panel {
+  padding-bottom: 0.45rem; /* gap below search/sort */
+}
+
+.catalogue-panel {
+  min-height: 0;
+  padding-top: 0.25rem;     /* gap above catalogue */
+}
+
+/* keep toolbar separate from list */
+.toolbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: -5px;
+  margin-bottom: 0;         /* spacing now controlled by controls-panel */
+  width: 100%;
+}
+
+.toolbar-title {
+  margin: 0;
+  color: #111;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sort-wrap {
+  position: relative;
+}
+
+.sort-btn {
+  width: 120px; /* wider so "Sort: Name/ID" fits */
+  height: 34px;
+  border: none;
+  background: url('../assets/sort_button.svg') center / 100% 100% no-repeat;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin-bottom: -3.5%;
+}
+
+.sort-btn-text {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #111;
+  line-height: 1;
+}
+
+.sort-menu {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  display: grid;
+  gap: 0.25rem;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  padding: 0.35rem;
+  z-index: 10;
+}
+
+.sort-option {
+  border: 1px solid #ccc;
+  background: #fff;
+  padding: 0.35rem 0.5rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sort-option.active {
+  border-color: #777;
+  font-weight: 700;
+}
+
+.pokemon-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  
+  min-height: 0;
+  height: 100%;      /* fill remaining row height */
+  overflow-y: auto;  /* scroll inside rectangle */
+  overflow-x: hidden;
+
+  padding-bottom: 1rem;   /* extra scroll room at bottom */
+  scroll-padding-bottom: 1rem;
+
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.22) transparent;
+}
+
+.pokemon-list.has-top-fade {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0, #000 15px, #000 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0, #000 15px, #000 100%);
+}
+
+/* Chrome / Edge / Safari */
+.pokemon-list::-webkit-scrollbar {
+  width: 6px;
+}
+.pokemon-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.pokemon-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 999px;
+}
+.pokemon-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.load-more-row {
+  grid-column: 1 / -1;   /* span full list width */
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin-top: 0.15rem;
+  margin-bottom: 1rem;    /* prevents visual clipping at very bottom */
+}
+
+.load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.load-more-btn img {
+  width: 120px;
+  height: auto;
+  display: block;
+}
+
+.load-more-btn span {
+  font-weight: 600;
+}
+
+.main-page {
+  color: #111;
+}
+
+.main-page p,
+.main-page li,
+.main-page span,
+.main-page h1,
+.main-page h2,
+.main-page h3,
+.main-page button,
+.main-page input {
+  color: #111;
+}
