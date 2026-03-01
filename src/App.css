@@ -15,9 +15,25 @@
   place-items: center;
 }
 
+.bgm-player {
+  position: fixed;
+  width: 0;
+  height: 0;
+  border: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
 .pokedex-shell {
   position: relative;
   width: min(95vw, 980px);
+}
+
+.music-toggle-btn {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 20;
 }
 
 .pokedex-ui {

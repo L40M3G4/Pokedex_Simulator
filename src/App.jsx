@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import pokedexUi from './assets/pokedex_ui.svg'
 import MainPage from './pages/mainPage'
 import DetailedPage from './pages/detailedPage'
 import './App.css'
+
+const BGM_VIDEO_ID = 'YMEblRM4pGc'
 
 const getPokemonIdFromUrl = (url = '') => {
   const match = url.match(/\/pokemon\/(\d+)\/?$/)
@@ -13,6 +15,21 @@ function App() {
   const [allPokemonList, setAllPokemonList] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [selectedPokemonId, setSelectedPokemonId] = useState(null)
+  const [isMusicOn, setIsMusicOn] = useState(true)
+  const musicFrameRef = useRef(null)
+
+  const sendPlayerCommand = (func, args = []) => {
+    const frame = musicFrameRef.current
+    if (!frame?.contentWindow) return
+    frame.contentWindow.postMessage(
+      JSON.stringify({
+        event: 'command',
+        func,
+        args,
+      }),
+      '*',
+    )
+  }
 
   useEffect(() => {
     const fetchMasterList = async () => {
@@ -29,6 +46,15 @@ function App() {
 
     fetchMasterList()
   }, [])
+
+  useEffect(() => {
+    if (isMusicOn) {
+      sendPlayerCommand('unMute')
+      sendPlayerCommand('playVideo')
+      return
+    }
+    sendPlayerCommand('pauseVideo')
+  }, [isMusicOn])
 
   const pokemonIds = useMemo(() => {
     return allPokemonList
@@ -48,7 +74,23 @@ function App() {
 
   return (
     <div className="app-shell">
+      <iframe
+        ref={musicFrameRef}
+        className="bgm-player"
+        src={`https://www.youtube.com/embed/${BGM_VIDEO_ID}?autoplay=1&loop=1&playlist=${BGM_VIDEO_ID}&controls=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1`}
+        title="Background music player"
+        allow="autoplay; encrypted-media"
+      />
+
       <div className="pokedex-shell">
+        <button
+          type="button"
+          className="music-toggle-btn"
+          onClick={() => setIsMusicOn((prev) => !prev)}
+        >
+          {isMusicOn ? 'Music: On' : 'Music: Off'}
+        </button>
+
         <img src={pokedexUi} className="pokedex-ui" alt="Pokedex UI" />
 
         <div className="catalogue-overlay">
